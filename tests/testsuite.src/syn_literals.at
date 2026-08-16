@@ -1560,3 +1560,16 @@ cobc: error: invalid parameter: -febcdic-table
 ])
 
 AT_CLEANUP
+
+
+AT_SETUP([literal with embedded NUL character])
+AT_KEYWORDS([misc literals])
+
+# the preprocessor works on C strings, so a NUL would drop the rest of the line
+AT_CHECK([printf '       IDENTIFICATION   DIVISION.\n       PROGRAM-ID.      prog.\n       PROCEDURE        DIVISION.\n           DISPLAY "\0" NO ADVANCING.\n           STOP RUN.\n' > prog.cob])
+
+AT_CHECK([$COMPILE_ONLY -w prog.cob], [1], [],
+[prog.cob:4: error: invalid NUL character in source line, use a hexadecimal literal instead
+])
+
+AT_CLEANUP

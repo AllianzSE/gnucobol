@@ -2366,6 +2366,15 @@ start:
 			continue;
 		}
 #endif
+		if (unlikely (ipchar == 0)) {
+			/* the preprocessor passes source lines around as
+			   C strings, so a NUL byte would silently drop the rest
+			   of the line and lead to misleading errors later on */
+			cb_plex_error (newline_count,
+				_("invalid NUL character in source line, "
+				  "use a hexadecimal literal instead"));
+			continue;
+		}
 		if (unlikely (gotcr)) {
 			gotcr = 0;
 			if (ipchar != '\n') {
